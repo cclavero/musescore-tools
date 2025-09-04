@@ -1,0 +1,8 @@
+
+# python
+build
+dist
+__pycache__
+
+# python-env
+pyenv
