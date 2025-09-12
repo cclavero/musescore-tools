@@ -1,3 +1,5 @@
 typer-slim==0.16.1
+pre-commit==4.3.0
 pytest==8.4.1
+coverage==7.10.6
 pyinstaller==6.15.0

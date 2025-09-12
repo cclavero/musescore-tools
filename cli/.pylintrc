@@ -1,0 +1,4 @@
+[MASTER]
+
+[pre-commit-hook]
+disable=C0301, E0401, W0511

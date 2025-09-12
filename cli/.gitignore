@@ -1,3 +1,5 @@
+# project
+TODO.md
 
 # python
 build
@@ -5,4 +7,10 @@ dist
 __pycache__
 
 # python-env
-pyenv
+py-env
+
+# tests
+.coverage
+
+# pyinstaller
+__main__.spec

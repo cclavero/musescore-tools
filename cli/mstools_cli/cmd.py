@@ -1,8 +1,9 @@
-"""CLI MuseScore global commands implementation."""
-# mstools_cli/cmd.py
+"""musescore-tools CLI global commands implementation."""
+
 
 # Commands
 def cmd_info() -> None:
-    # TEMP
+    """Function to implement the 'info' command."""
+
+    # TODO
     print("cmd_info")
-  

@@ -19,7 +19,7 @@ Commands:
   info          Print the installed MuseScore Studio app and MuseSounds Manager info
   install       Install the MuseScore Studio app and MuseSounds Manager last version
   update        Upgrade the current MuseScore Studio if found
-  remove        Remove the MuseScore Studio app and MuseSounds Manager   
+  remove        Remove the MuseScore Studio app and MuseSounds Manager
 
 Options:
   - None -
@@ -32,7 +32,7 @@ appImageInstallPath=~/.local
 dataEmptyFile="msStudioInstalledVersion=
 msStudioInstalledAppImageFile=
 msStudioInstalledPath=
-msStudioInstalledDate=" 
+msStudioInstalledDate="
 
 msStudioReleaseURL=https://api.github.com/repos/musescore/MuseScore/releases/latest
 msStudioReleaseDownloadURL=https://github.com/musescore/MuseScore/releases/download
@@ -60,7 +60,7 @@ check_status() {
   if [ -n "${msStudioInstalledVersion}" ] && [ -x "${msStudioInstalledPath}/${msStudioInstalledAppImageFile}"  ]; then
     msStudioInstalled=true
   fi
-  
+
   msSoundsPackageInstalled=false
   if dpkg -s "${msSoundsPackageName}" &> /dev/null; then
     msSoundsPackageInstalled=true
@@ -72,9 +72,9 @@ set_data_file_value() {
   export propValue="$2"
   awk -F= '
   { val= $0; sub("^[^=]+=", "", val) }
-  $1 == ENVIRON["propKey"] { val = ENVIRON["propValue"] } 
-  { print $1 "=" val }  
-  ' ${cliDataFile} > data.props.tmp && mv data.props.tmp ${cliDataFile} 
+  $1 == ENVIRON["propKey"] { val = ENVIRON["propValue"] }
+  { print $1 "=" val }
+  ' ${cliDataFile} > data.props.tmp && mv data.props.tmp ${cliDataFile}
 }
 
 download_msStudioRelease() {
@@ -104,10 +104,7 @@ download_msSoundsDebRelease() {
 # Commands --------------------------------------------------------------------
 cmd_info() {
   echo -e "\n> MuseScore Studio and related components info"
-  
-  # TEMP
-  echo "kk";
-
+  echo "info";
 }
 cmd_msStudio_install() {
   echo -e "\n> MuseScore Studio:Install"
@@ -132,7 +129,7 @@ cmd_msStudio_install() {
 
 cmd_msSoundsManager_install() {
   echo -e "\n> MuseSounds Manager:Install"
-  
+
   check_status
   if [ "${msSoundsPackageInstalled}" == "true" ]; then
     echo "MuseSounds Manager package already installed. Skiping install."
@@ -142,14 +139,14 @@ cmd_msSoundsManager_install() {
     sudo dpkg -i ${cliDownloadPath}/${msSoundsDebFile}
 
     echo -e "\n\xE2\x9C\x94 MuseSounds Manager lib package installed successfully"
-  
+
     rm -rf ${cliDownloadPath}/${msSoundsDebFile}
   fi
 }
 
 cmd_msStudio_update() {
   echo -e "\n> MuseScore Studio:Install"
-  
+
   check_status
   if [ "${msStudioInstalled}" == "false" ]; then
     echo "MuseScore Studio not installed, so cannot update it. Please execute the 'install' command instead."
@@ -158,7 +155,7 @@ cmd_msStudio_update() {
 
   echo "- Update the MuseScore Studio release"
   bash -c "${msStudioInstalledPath}/${msStudioInstalledAppImageFile} update ${appImageInstallPath}"
-  
+
   echo -e "\n\xE2\x9C\x94 MuseScore Studio updated successfully"
 }
 
@@ -191,7 +188,7 @@ cmd_msSoundsManager_remove() {
   else
     echo "- Remove MuseSounds Manager deb package (sudo)"
     sudo dpkg -P ${msSoundsPackageName}
-    
+
     echo -e "\n\xE2\x9C\x94 MuseSounds Manager lib package removed successfully"
   fi
 }
@@ -203,21 +200,21 @@ args=("$@")
 case "${args[0]}" in
   help)
     echo "${helpInfo}"
-    ;;  
-  version) 
-    echo "version: ${cliVersion}" 
+    ;;
+  version)
+    echo "version: ${cliVersion}"
     ;;
   info)
     cmd_info
     ;;
-  install) 
+  install)
     cmd_msStudio_install # MuseScore Studio
-    cmd_msSoundsManager_install # MuseSounds Manager 
+    cmd_msSoundsManager_install # MuseSounds Manager
     ;;
-  update) 
+  update)
     cmd_msStudio_update
     ;;
-  remove) 
+  remove)
     cmd_msSoundsManager_remove
     cmd_msStudio_remove
     ;;

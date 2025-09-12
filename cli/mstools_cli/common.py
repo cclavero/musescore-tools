@@ -1,2 +1,1 @@
-"""Main musecore-tools CLI common functions."""
-# mstools_cli/common.py
+"""musescore-tools CLI common functions implementation."""

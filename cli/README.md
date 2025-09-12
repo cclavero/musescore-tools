@@ -1,92 +1,63 @@
 # MuseScore tools: CLI
 
-# Instalació del MuseScore Studio
+MuseScore Tools CLI to manage MuseScore Studio and MuseSounds Manager installs in Linux.
 
-- Versió actual: OS: Ubuntu 24.04.2 LTS, Arch.: x86_64, MuseScore Studio version (64-bit): 4.5.2-251141401, revision: github-musescore-musescore-ac9d3bc
+## Install & usage
 
-- https://musescore.org/ca/download/musescore-x86_64.AppImage
+### Requirements
 
-## Bash shell instalació
+TODO
 
-```bash
-$ chmod +x musescore-installer.sh
-...
-$ ./musescore-installer.sh
-...
-```
+### Install 'mstools' CLI
 
-## CLI amb python
+TODO
 
+### CLI usage and flags
+
+TODO
+
+## Develop
+
+### Resources
+
+- https://realpython.com/python-typer-cli/
+- https://typer.tiangolo.com/
 - https://pyinstaller.org/en/stable/
 
-1. Init python virtual env:
+### Project tasks
+
+All the develop tasks are defined in a Makefile.
+
+1. Execute the help task to get the help for all the defined tasks:
 
 ```bash
-# OS dependencies
-$ sudo apt install python3
-$ sudo apt install python3-pip
-$ sudo apt install python3-venv
+$ make help
+mstools CLI project tasks:
 
-# Create python virtual env 'pyenv'
-$ cd cli
-$ python3 -m venv pyenv
-
-# Activate env 'pyenv'
-$ source pyenv/bin/activate
-(pyenv) $ python --version
-Python 3.12.3
+	 # Help task ------------------------------------------------------
+	
+	 help		Print project tasks help
+	
+	 # Global tasks ---------------------------------------------------
+	
+	 init		Init the local environment
+	 lint		Execute CI/lint tasks
+	 tests 		Execute CI/test tasks
+	 docs       Start the pydoc docs server
+	 cli		Run the CLI, using 'args' param to set the parameters.
+			        Example: $ make cli args="--version"
+	
+	 # Release tasks --------------------------------------------------
+	
+	 release 	Create a new release
 ```
 
-2. Install dependencies:
+2. Execute the 'init' task to init the Local environment.
+3. Execute the 'lint', 'tests', and 'docs' tasks to execute the CI/CD tasks, and the 'release' task to create a fresh new release.
+4. To test the mstools CLI you can execute the 'cli' task:
 
 ```bash
-(pyenv) $ pip install -r requirements.txt
-```
-
-3. Execute 'cli' with python:
-
-- https://typer.tiangolo.com/
-- https://typer.tiangolo.com/tutorial/arguments/
-- https://realpython.com/python-typer-cli/
-
-```bash
-(pyenv) $ python mstools_cli/cli.py --help
-...
-(pyenv) $ python mstools_cli/cli.py --version
-...
-```
-
-----
-
-# TEMP
-# @app.command()
-# def hello(name: str):
-#     print(f"Hello {name}")
-#     print(f"{CLI_NAME} ver. {CLI_VERSION}")
-
-# @app.command()
-# def goodbye(name: str, formal: bool = False):
-#     if formal:
-#         print(f"Goodbye Ms. {name}. Have a good day.")
-#     else:
-#         print(f"Bye {name}!")
-
-
-
-----
-
-
-
-
-4. Package as binary:
-
-- Nota: Eliminar primer directoris 'build' i 'dist' !!!.
-
-```bash
-(pyenv) $ pyinstaller --noconsole --onefile cli.py
-...
-(pyenv) $ mkdir -p ~/.local/bin
-(pyenv) $ cp ./dist/cli ~/.local/bin/mstools
-(pyenv) $ ~/.local/bin/mstools
-main
+$ make cli args='--version'
+> Run the CLI
+mstools ver. 0.0.1
 ```
