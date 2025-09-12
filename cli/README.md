@@ -35,20 +35,20 @@ $ make help
 mstools CLI project tasks:
 
 	 # Help task ------------------------------------------------------
-	
+
 	 help		Print project tasks help
-	
+
 	 # Global tasks ---------------------------------------------------
-	
+
 	 init		Init the local environment
 	 lint		Execute CI/lint tasks
 	 tests 		Execute CI/test tasks
 	 docs       Start the pydoc docs server
 	 cli		Run the CLI, using 'args' param to set the parameters.
 			        Example: $ make cli args="--version"
-	
+
 	 # Release tasks --------------------------------------------------
-	
+
 	 release 	Create a new release
 ```
 

@@ -73,4 +73,3 @@ release:
     		ls -lah dist && \
     		echo -e "\n- Get mstools CLI version:" && \
     		dist/mstools --version;
-

@@ -10,4 +10,4 @@ For more info about MuseScore Studio, the world's most popular notation app: htt
 
 ## Utilities
 
-1. [MuseScore CLI](./cli/README.md): MuseScore Tools CLI to manage MuseScore Studio and MuseSounds Manager installs in Linux.
+- [MuseScore CLI](./cli/README.md): MuseScore Tools CLI to manage MuseScore Studio and MuseSounds Manager installs in Linux.
