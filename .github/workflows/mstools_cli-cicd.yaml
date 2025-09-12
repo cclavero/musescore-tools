@@ -1,0 +1,65 @@
+name: mstools CLI CI/CD
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+env:
+  PYTHON_VERSION: 3.12.3
+
+permissions:
+  contents: read
+
+jobs:
+
+  # build
+  build:
+    name: Build
+    runs-on: [ubuntu-24.04]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+      - name: Setup python
+        uses: actions/setup-python@v6
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Init env
+        shell: bash
+        run: |
+          cd cli
+          pip install -r requirements.txt
+      - name: Execute lint
+        shell: bash
+        run: |
+          cd cli
+          pre-commit run --all-files
+      - name: Execute tests
+        shell: bash
+        run: |
+          cd cli
+          coverage run --source=./mstools_cli -m pytest tests/. && coverage report
+
+  # release
+  release:
+    name: Release
+    runs-on: [ubuntu-24.04]
+    needs: [build]
+    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+      - name: Setup python
+        uses: actions/setup-python@v6
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Execute release
+        shell: bash
+        run: |
+          cd cli
+          pip install -r requirements.txt
+          pyinstaller --noconsole --onefile mstools_cli/__main__.py
+          mv dist/__main__ dist/mstools
+          echo -e "\n- Get mstools CLI version:"
+          dist/mstools --version
