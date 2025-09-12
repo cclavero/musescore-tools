@@ -1,15 +1,23 @@
-"""CLI MuseScore Studio commands implementation."""
-# mstools_cli/cmd_ms_studio.py
+"""musescore-tools CLI MuseScore Studio commands implementation."""
+
 
 # Commands
 def cmd_install() -> None:
-  # TEMP
-  print("cmd_ms_studio_install")
+    """Function to implement the MuseScore Studio 'install' command."""
+
+    # TODO
+    print("cmd_ms_studio_install")
+
 
 def cmd_update() -> None:
-  # TEMP
-  print("cmd_ms_studio_update")
+    """Function to implement the MuseScore Studio 'update' command."""
+
+    # TODO
+    print("cmd_ms_studio_update")
+
 
 def cmd_remove() -> None:
-  # TEMP
-  print("cmd_ms_studio_remove")
+    """Function to implement the MuseScore Studio 'remove' command."""
+
+    # TODO
+    print("cmd_ms_studio_remove")

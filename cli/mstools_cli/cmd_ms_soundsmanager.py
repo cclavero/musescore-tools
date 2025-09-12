@@ -1,11 +1,16 @@
-"""CLI MuseScore SoundsManager commands implementation."""
-# mstools_cli/cmd_ms_soundsmanager.py
+"""musescore-tools CLI MuseScore SoundsManager commands implementation."""
+
 
 # Commands
 def cmd_install() -> None:
-  # TEMP
-  print("cmd_ms_soundsmanager_install")
+    """Function to implement the MuseScore SoundsManager 'install' command."""
+
+    # TODO
+    print("cmd_ms_soundsmanager_install")
+
 
 def cmd_remove() -> None:
-  # TEMP
-  print("cmd_ms_soundsmanager_remove")
+    """Function to implement the MuseScore SoundsManager 'remove' command."""
+
+    # TODO
+    print("cmd_ms_soundsmanager_remove")
