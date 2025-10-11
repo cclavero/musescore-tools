@@ -2,8 +2,8 @@
 
 
 # Commands
-def cmd_info() -> None:
+def cmd_info(cli_data: dict) -> None:
     """Function to implement the 'info' command."""
 
-    # TODO
-    print("cmd_info")
+    # TODO: Implement
+    print(cli_data)
