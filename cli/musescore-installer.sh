@@ -11,28 +11,28 @@
 set -e
 
 # Constants -------------------------------------------------------------------
-helpInfo="Usage: ./musescore-installer.sh [COMMAND] [OPTIONS]
+# helpInfo="Usage: ./musescore-installer.sh [COMMAND] [OPTIONS]
 
-Commands:
-  help          Print this help info
-  version       Print the CLI version
-  info          Print the installed MuseScore Studio app and MuseSounds Manager info
-  install       Install the MuseScore Studio app and MuseSounds Manager last version
-  update        Upgrade the current MuseScore Studio if found
-  remove        Remove the MuseScore Studio app and MuseSounds Manager
+# Commands:
+#   help          Print this help info
+#   version       Print the CLI version
+#   info          Print the installed MuseScore Studio app and MuseSounds Manager info
+#   install       Install the MuseScore Studio app and MuseSounds Manager last version
+#   update        Upgrade the current MuseScore Studio if found
+#   remove        Remove the MuseScore Studio app and MuseSounds Manager
 
-Options:
-  - None -
-"
-cliVersion="v1.0"
-cliPath=~/.musescore-tools
-cliDownloadPath="${cliPath}/download"
-cliDataFile="${cliPath}/data.props"
+# Options:
+#   - None -
+# "
+# cliVersion="v1.0"
+# cliPath=~/.musescore-tools
+# cliDownloadPath="${cliPath}/download"
+# cliDataFile="${cliPath}/data.props"
+# dataEmptyFile="msStudioInstalledVersion=
+# msStudioInstalledAppImageFile=
+# msStudioInstalledPath=
+# msStudioInstalledDate="
 appImageInstallPath=~/.local
-dataEmptyFile="msStudioInstalledVersion=
-msStudioInstalledAppImageFile=
-msStudioInstalledPath=
-msStudioInstalledDate="
 
 msStudioReleaseURL=https://api.github.com/repos/musescore/MuseScore/releases/latest
 msStudioReleaseDownloadURL=https://github.com/musescore/MuseScore/releases/download
@@ -43,17 +43,17 @@ msSoundsDebFile=Muse_Sounds_Manager_x64.deb
 msSoundsPackageName=muse-sounds-manager
 
 # Functions -------------------------------------------------------------------
-cli_init() {
-  which curl &> /dev/null || (echo "Error: curl command not installed. Please install it !!"; exit 1)
+# cli_init() {
+#   which curl &> /dev/null || (echo "Error: curl command not installed. Please install it !!"; exit 1)
 
-  mkdir -p ${cliPath}
-  if [ ! -f ${cliDataFile} ]; then
-    echo "${dataEmptyFile}" > ${cliDataFile}
-  fi
-  source ${cliDataFile}
+#   mkdir -p ${cliPath}
+#   if [ ! -f ${cliDataFile} ]; then
+#     echo "${dataEmptyFile}" > ${cliDataFile}
+#   fi
+#   source ${cliDataFile}
 
-  mkdir -p ${cliDownloadPath}
-}
+#   mkdir -p ${cliDownloadPath}
+# }
 
 check_status() {
   msStudioInstalled=false
@@ -67,15 +67,15 @@ check_status() {
   fi
 }
 
-set_data_file_value() {
-  export propKey="$1"
-  export propValue="$2"
-  awk -F= '
-  { val= $0; sub("^[^=]+=", "", val) }
-  $1 == ENVIRON["propKey"] { val = ENVIRON["propValue"] }
-  { print $1 "=" val }
-  ' ${cliDataFile} > data.props.tmp && mv data.props.tmp ${cliDataFile}
-}
+# set_data_file_value() {
+#   export propKey="$1"
+#   export propValue="$2"
+#   awk -F= '
+#   { val= $0; sub("^[^=]+=", "", val) }
+#   $1 == ENVIRON["propKey"] { val = ENVIRON["propValue"] }
+#   { print $1 "=" val }
+#   ' ${cliDataFile} > data.props.tmp && mv data.props.tmp ${cliDataFile}
+# }
 
 download_msStudioRelease() {
   echo "1. Getting MuseScore Studio last release"
@@ -102,10 +102,11 @@ download_msSoundsDebRelease() {
 }
 
 # Commands --------------------------------------------------------------------
-cmd_info() {
-  echo -e "\n> MuseScore Studio and related components info"
-  echo "info";
-}
+# cmd_info() {
+#   echo -e "\n> MuseScore Studio and related components info"
+#   echo "info";
+# }
+
 cmd_msStudio_install() {
   echo -e "\n> MuseScore Studio:Install"
 
