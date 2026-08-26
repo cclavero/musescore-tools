@@ -1,18 +1,18 @@
 """Main musescore-tools CLI implementation."""
 
 # Imports
-import os
+import typer
 
 from pathlib import Path
 from typing import Optional
 
-import typer
-
 from mstools_cli import CLI_NAME, CLI_VERSION
-from mstools_cli.common import save_yaml, load_yaml
+from mstools_cli.cli_config import CLIConfig
+#from mstools_cli.common import save_yaml, load_yaml
 from mstools_cli.cmd import cmd_info
 from mstools_cli.cmd_ms_soundsmanager import (
     cmd_install as cmd_msSoundsManager_install,
+    cmd_update as cmd_msSoundsManager_update,
     cmd_remove as cmd_msSoundsManager_remove,
 )
 from mstools_cli.cmd_ms_studio import (
@@ -23,15 +23,13 @@ from mstools_cli.cmd_ms_studio import (
 
 # Constants
 CLI_HOME_PATH = f"{Path.home()}/.musescore-tools"
-CLI_DATA_FILE = f"{CLI_HOME_PATH}/data.yaml"
-CLI_DATA_DEFAULT = {
-    "version": CLI_VERSION,
-    "musescoreStudio": {"version": None, "appImageFile": None, "path": None, "date": None},
-}
-CLI_DOWNLOAD_PATH = f"{CLI_HOME_PATH}/download"
+CLI_DOWNLOAD_PATH = "download"
+CLI_DATA_FILE = f"{CLI_HOME_PATH}/config.yaml"
 
 # Global vars
-cli_data = {}
+# TEMP
+cli_config = {}
+
 cmd = typer.Typer(  # Init Typer
     help="MuseScore Tools CLI to manage MuseScore Studio and MuseSounds Manager installs on Linux"
 )
@@ -40,25 +38,27 @@ cmd = typer.Typer(  # Init Typer
 # CLI init
 def cli_init() -> None:
     """Function to initialize the CLI env."""
-    global cli_data
+    global cli_config
 
-    # CLI home folder
-    if not os.path.exists(CLI_HOME_PATH):
-        os.mkdir(CLI_HOME_PATH)
+    # CLI home folde & others
+    Path(CLI_HOME_PATH).mkdir(parents=True, exist_ok=True)
+    Path(f"{CLI_HOME_PATH}/{CLI_DOWNLOAD_PATH}").mkdir(parents=True, exist_ok=True)
 
-    # CLI data
-    if not os.path.exists(CLI_DATA_FILE):  # Init
-        save_yaml(CLI_DATA_FILE, CLI_DATA_DEFAULT)
-    cli_data = load_yaml(CLI_DATA_FILE)
+    # TEMP
+    # TEMP
+    cli_config = CLIConfig(CLI_VERSION, CLI_HOME_PATH, CLI_DOWNLOAD_PATH)
 
-    # Download folder
-    if not os.path.exists(CLI_DOWNLOAD_PATH):
-        os.mkdir(CLI_DOWNLOAD_PATH)
+    # cli_data
+    # TEMP
+    # if not os.path.exists(CLI_DATA_FILE):  # Init
+    #     save_yaml(CLI_DATA_FILE, CLI_DATA_DEFAULT)
+    # cli_data = load_yaml(CLI_DATA_FILE)
+    # TEMP: Actualitzar cli_data
+    # cli_data["download_path"] = CLI_DOWNLOAD_PATH
 
-    # Init
-    if CLI_VERSION != cli_data["version"]:
-        # TODO: Migration
-        print("TODO: Migrate version")
+    # # Init
+    # # if CLI_VERSION != cli_data["version"]:
+    # #    # TEMP: Do the version migration
 
 
 # Global options
@@ -83,25 +83,26 @@ def main(
 
 @cmd.command(help="Print the installed MuseScore Studio and MuseSounds info")
 def info() -> None:
-    """Function with the 'info' command definition."""
-    cmd_info(cli_data)
+    """Function with the 'info' command implementation."""
+    cmd_info(cli_config)
 
 
 @cmd.command(help="Install the MuseScore Studio app and MuseSounds last version")
 def install() -> None:
-    """Function with the 'install' command definition."""
+    """Function with the 'install' command implementation."""
     cmd_msStudio_install()
-    cmd_msSoundsManager_install()
+    cmd_msSoundsManager_install(cli_config)
 
 
 @cmd.command(help="Upgrade the current MuseScore Studio if found")
 def update() -> None:
-    """Function with the 'update' command definition."""
+    """Function with the 'update' command implementation."""
     cmd_msStudio_update()
+    cmd_msSoundsManager_update()
 
 
 @cmd.command(help="Remove the MuseScore Studio app and MuseSounds")
 def remove() -> None:
-    """Function with the 'remove' command definition."""
+    """Function with the 'remove' command implementation."""
     cmd_msStudio_remove()
     cmd_msSoundsManager_remove()
